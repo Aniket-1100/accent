@@ -969,10 +969,10 @@ img.img-failed {
 }
 .parallax-on .work-frame img.img-failed { height: 100%; transform: none !important; }
 
-/* Clickable phone numbers / credit link: look like the surrounding text */
-.tel-link, .credit-link { color: inherit; text-decoration: none; }
-.tel-link:hover, .credit-link:hover,
-.tel-link:focus-visible, .credit-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* Clickable phone numbers: look like the surrounding text */
+.tel-link { color: inherit; text-decoration: none; }
+.tel-link:hover,
+.tel-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 /* =========================================================
    FEEDBACK (.testimonials)
@@ -1254,12 +1254,6 @@ textarea.form-field {
 .footer-social a:hover,
 .footer-social a:focus-visible { color: var(--white); }
 .footer-social svg { width: 12px; height: 12px; }
-.footer-copy {
-  margin-top: 17px;
-  font-size: 12px;
-  font-weight: 300;
-  color: var(--footer-muted);
-}
 
 /* =========================================================
    BACK-TO-TOP BUTTON

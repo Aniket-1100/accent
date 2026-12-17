@@ -201,7 +201,6 @@ On the server, turn on gzip or brotli and set cache headers for css, js, fonts a
 - [ ] **Delete the demo colour picker** – four places marked "DEMO COLOR PICKER – delete this block before
       going live": the lines in the `<head>` script, the HTML block before the video pop-up, the CSS block in
       `css/style.css` and the code block in `js/main.js`
-- [ ] Remove or replace the "Website by" credit in the footer if needed
 
 ---
 

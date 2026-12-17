@@ -413,7 +413,6 @@
     form.dispatchEvent(new CustomEvent('accent:sent', { bubbles: true }));   // features.js clears the draft, animations.js bursts the squares
   });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---------- Dark mode toggle ----------
      Default = system setting; a click saves the choice. The <head> script applies it before first paint. */
