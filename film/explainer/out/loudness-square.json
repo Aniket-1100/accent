@@ -1,0 +1,32 @@
+{
+ "file": "simran-explainer-1080x1080.mp4",
+ "target": {
+  "I": -14,
+  "TP": -2
+ },
+ "final": {
+  "I": -13.9,
+  "TP": -2.3,
+  "loudnorm_I": -14.07,
+  "loudnorm_TP": -2.25,
+  "LRA": 1.7
+ },
+ "passes": [
+  {
+   "pass": 1,
+   "normalization": "linear",
+   "premaster": {
+    "I": -12.6,
+    "TP": -1.42
+   },
+   "fixed_gain_db": -1.4,
+   "encoded": {
+    "I": -13.9,
+    "TP": -2.3,
+    "loudnorm_I": -14.07,
+    "loudnorm_TP": -2.25,
+    "LRA": 1.7
+   }
+  }
+ ]
+}

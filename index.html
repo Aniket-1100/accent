@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    /* Theme: apply the saved choice (or the system setting) BEFORE the CSS renders, so there's no flash */
+    (function () {
+      var root = document.documentElement, theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+
+      /* DEMO COLOR PICKER – delete this block before going live */
+      try {
+        var accent = localStorage.getItem('demo-accent');
+        if (accent && /^#[0-9a-f]{6}$/i.test(accent)) root.style.setProperty('--accent', accent);
+      } catch (e) {}
+      /* END DEMO COLOR PICKER */
+    })();
+  </script>
+  <title>Accent Color Demo</title>
+  <meta name="description" content="Simran Kaur is a trainee web developer from Sangrur, Punjab, building responsive, modern websites with HTML, CSS and JavaScript. Open to internships and junior roles." />
+  <!-- TODO: CSS variables can't be used here, so update this hex when you change --accent -->
+  <meta name="theme-color" content="#0066FF" />
+
+  <!-- ================= SHARING & SEO =================
+       TODO: replace https://example.com/simran/ with the live URL (here, in js/data.js profile.siteUrl,
+       robots.txt and sitemap.xml). Link previews need ABSOLUTE addresses.
+       TODO: add images/og-image.jpg (1200 × 630 px), the picture shown when the page is shared. -->
+  <link rel="canonical" href="https://example.com/simran/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Simran Kaur – Trainee Web Developer" />
+  <meta property="og:description" content="Simran Kaur is a trainee web developer from Sangrur, Punjab, building responsive, modern websites with HTML, CSS and JavaScript. Open to internships and junior roles." />
+  <meta property="og:url" content="https://example.com/simran/" />
+  <meta property="og:image" content="https://example.com/simran/images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png" />
+
+  <!-- Structured data for search engines. Written here, not by JavaScript.
+       TODO: keep it in step with js/data.js (profile: name, role, location, email, socials) and the live URL;
+       add the full profile links to "sameAs" once profile.socials is set. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Simran Kaur",
+    "jobTitle": "Trainee Web Developer",
+    "url": "https://example.com/simran/",
+    "email": "mailto:simran.demo@example.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sangrur",
+      "addressRegion": "Punjab",
+      "addressCountry": "IN"
+    },
+    "sameAs": []
+  }
+  </script>
+
+  <!-- Favicon: blue rounded square with a white bold "S" (inline SVG) - change the letter for each trainee.
+       TODO: CSS variables can't be used in a data-URI, so update the hex here (%230066FF = #0066FF) when you change --accent -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230066FF'/%3E%3Ctext x='32' y='46' font-family='Roboto,Arial,Helvetica,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Roboto is self-hosted (fonts/web/, @font-face at the top of css/style.css). Roboto is a variable font, so this one
+       file (the "latin" subset) holds every weight used above the fold: 300, 400, 500, 700 and 900. -->
+  <link rel="preload" href="fonts/web/roboto-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- JetBrains Mono (small technical text: hero prompt, terminal, labels, counters; ~13 KB each) is preloaded too, so it arrives
+       with Roboto: every late font swap re-lays-out the whole page, which is the slowest work on a phone -->
+  <link rel="preload" href="fonts/web/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/web/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- TODO: once images/hero-1.jpg exists, re-enable this preload (the first hero photo is the largest thing on screen).
+       Until then it would only request a missing file.
+  <link rel="preload" href="images/hero-1.jpg" as="image" fetchpriority="high" />
+  -->
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script>
+    /* Before first paint: JavaScript is on (the CSS reveals and shimmer only hide things under html.js) */
+    document.documentElement.classList.add('js');
+
+    /* First page view of a browser session: the particle name assembles from all over the hero (1.6s);
+       later views assemble quickly (0.5s). js/animations.js reads html[data-first-visit]. */
+    try {
+      if (!sessionStorage.getItem('accent-visited')) document.documentElement.setAttribute('data-first-visit', '');
+      sessionStorage.setItem('accent-visited', '1');
+    } catch (e) {}
+
+    /* Shared image fallback (used by every <img onerror="imgFallback(this)">):
+       1st failure -> try the Unsplash URL in data-fallback;
+       2nd failure -> neutral placeholder (grey box + small image icon), so the browser's
+       broken-image icon and alt text never show. The frame keeps its size. */
+    /* Image loading shimmer: the frame shimmers until its image has loaded (or fallen back) */
+    window.markImgLoaded = function (img) {
+      var frame = img.closest && img.closest('.about-media, .team-photo, .work-frame');
+      if (frame) frame.classList.add('is-loaded');
+    };
+    document.addEventListener('load', function (e) {        // load doesn't bubble: listen in the capture phase
+      if (e.target && e.target.tagName === 'IMG') window.markImgLoaded(e.target);
+    }, true);
+
+    window.imgFallback = function (img) {
+      var fallback = img.getAttribute('data-fallback');
+      if (fallback && !img.hasAttribute('data-fallback-tried')) {
+        img.setAttribute('data-fallback-tried', '');
+        var set = img.getAttribute('data-fallback-srcset');   // the fallback in several widths
+        if (set) { img.srcset = set; return; }                 // the img's sizes="…" picks one (src is then not used)
+        img.src = fallback;
+        return;
+      }
+      img.onerror = null;
+      img.classList.add('img-failed');
+      window.markImgLoaded(img);                             // stop the shimmer even before the placeholder paints
+      img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23BBBBBB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='9.5' r='1.8'/%3E%3Cpath d='M21 16l-5-5-9 9'/%3E%3C/svg%3E";
+    };
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!--
+    ==================== TRAINEE DETAILS TO REPLACE ====================
+    This is a DEMO portfolio (sample trainee: Simran Kaur). Replace:
+    - Name, role and location: <head> (title, description, Open Graph), logo, hero, footer, favicon letter
+    - Email and WhatsApp/phone number: contact form script (WHATSAPP_NUMBER), footer "Get In Touch"
+    - Photos (put them in images/; Unsplash fallbacks show until they exist):
+        hero-1.jpg, hero-2.jpg, hero-3.jpg      - hero slides (own workspace or professional photos)
+        about.jpg                               - About Me
+        training.jpg, education.jpg             - Education & Training
+        project-1a.jpg ... project-3b.jpg       - real screenshots of the trainee's projects
+        trainer.jpg, feedback-2.jpg,
+        feedback-3.jpg, feedback-4.jpg          - testimonial avatars
+        og-image.jpg (1200x630)                 - link previews
+    - Files (put them in files/):
+        files/simran-kaur-cv.pdf, files/training-certificate.pdf, files/degree.pdf
+    - Education and training details, skills, projects and their links, testimonials
+    - Social profile URLs (footer) and the intro film (js/data.js videoSrc / videoPoster; the film is made in film/explainer/)
+    ====================================================================
+  -->
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Simran Kaur, home">Simran<span>.</span></a>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </button>
+        <button class="hamburger" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span class="hamburger-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SIDE DRAWER MENU ================= -->
+  <nav class="drawer" id="drawer" aria-label="Main navigation" inert>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l18 18M20 2L2 20"/></svg>
+    </button>
+    <ul class="drawer-nav">
+      <li><a href="#top" class="is-active" aria-current="location">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#team">Training</a></li>
+      <li><a href="#services">Skills</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= HERO SLIDER ================= -->
+  <main id="content">
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+      <!--
+        TODO: replace the slides with the trainee's own workspace or professional photos
+        (images/hero-1.jpg, hero-2.jpg, hero-3.jpg). Local files (data-src) are loaded by JS;
+        if one is missing, the Unsplash URL in data-fallback is used.
+      -->
+      <div class="hero-slides">
+        <div class="hero-slide is-active" data-src="images/hero-1.jpg" data-fallback="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80"></div>
+        <div class="hero-slide" data-src="images/hero-2.jpg" data-fallback="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1920&q=80"></div>
+        <div class="hero-slide" data-src="images/hero-3.jpg" data-fallback="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1920&q=80"></div>
+      </div>
+      <!-- Dot grid between the photo and the dark overlay (the dots near the mouse brighten on desktop) -->
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="container hero-content" id="heroContent">
+        <!-- The name always sits on two lines (first name / last name) at every width: each part is display:block -->
+        <h1 class="hero-title"><span class="hero-name-line">Simran</span> <span class="hero-name-line">Kaur</span></h1>
+        <!-- Typing line (a terminal prompt): the words come from js/data.js profile.roles. Screen readers get the sr-only sentence. -->
+        <p class="hero-typing">
+          <span class="sr-only">I&rsquo;m a Trainee Web Developer, UI Designer, Freelancer and Problem Solver</span>
+          <span aria-hidden="true"><span class="prompt">&gt;</span> I&rsquo;m a <span class="typed" data-words="Trainee Web Developer|UI Designer|Freelancer|Problem Solver">Trainee Web Developer</span><span class="caret">&#9608;</span></span>
+        </p>
+        <p class="hero-text">From Sangrur, Punjab. I design and build clean, responsive websites, and I&rsquo;m learning something new every single day.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary" id="heroCta">Hire Me</a>
+          <a href="files/simran-kaur-cv.pdf" class="btn-primary btn-outline" data-p="cv" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Slideshow controls (a square per photo, PAUSE / PLAY) are added by js/animations.js -->
+    </section>
+
+    <!-- ================= ABOUT ME ================= -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <!-- Left: image (swap images/about.jpg; falls back to Unsplash if missing) -->
+        <div class="about-media reveal-left" data-reveal="fade">
+          <img
+            src="images/about.jpg"
+            data-fallback="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80"
+            data-fallback-srcset="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1300&q=80 1300w" onerror="imgFallback(this)"
+            sizes="(max-width: 991.98px) calc(100vw - 30px), 613px"
+            alt="Simran Kaur's workspace"
+            width="675" height="450" loading="lazy" />
+        </div>
+
+        <!-- Right: text -->
+        <div class="about-content reveal-right">
+          <p class="section-label" data-reveal="type">About Me</p>
+          <h2 class="about-title" id="aboutTitle" data-reveal="decode">Learning to Build for the Web</h2>
+          <p class="about-text" data-reveal="up">I&rsquo;m a trainee web developer who enjoys turning ideas into simple, fast and good-looking websites. Right now I&rsquo;m sharpening my skills through hands-on training and real projects.</p>
+
+          <!-- Skill bars: 10 squares each (one square = 10%); --f is how full each square is. Built from js/data.js skills -->
+          <div class="skills">
+            <div class="skill" role="progressbar" aria-label="HTML5 &amp; CSS3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" data-value="90">
+              <div class="skill-head"><span class="skill-name">HTML5 &amp; CSS3</span><span class="skill-pct">90%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+            <div class="skill" role="progressbar" aria-label="Responsive Design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" data-value="85">
+              <div class="skill-head"><span class="skill-name">Responsive Design</span><span class="skill-pct">85%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0.5"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+            <div class="skill" role="progressbar" aria-label="Bootstrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-value="80">
+              <div class="skill-head"><span class="skill-name">Bootstrap</span><span class="skill-pct">80%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+            <div class="skill" role="progressbar" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" data-value="70">
+              <div class="skill-head"><span class="skill-name">JavaScript</span><span class="skill-pct">70%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+            <div class="skill" role="progressbar" aria-label="Git &amp; GitHub" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" data-value="65">
+              <div class="skill-head"><span class="skill-name">Git &amp; GitHub</span><span class="skill-pct">65%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0.5"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+            <div class="skill" role="progressbar" aria-label="Basic SEO" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" data-value="60">
+              <div class="skill-head"><span class="skill-name">Basic SEO</span><span class="skill-pct">60%</span></div>
+              <div class="skill-segs" aria-hidden="true"><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:1"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span><span class="seg"><i style="--f:0"></i></span></div>
+            </div>
+          </div>
+
+          <!-- Stats (numbers from js/data.js stats; js/animations.js counts them up) -->
+          <ul class="stats" aria-label="In numbers">
+            <li class="stat"><span class="stat-num"><span class="stat-value" data-stat="projectsBuilt">12</span></span><span class="stat-label">Projects built</span></li>
+            <li class="stat"><span class="stat-num"><span class="stat-value" data-stat="certificates">3</span></span><span class="stat-label">Certificates</span></li>
+            <li class="stat"><span class="stat-num"><span class="stat-value" data-stat="codingHours">500</span>+</span><span class="stat-label">Hours of coding</span></li>
+          </ul>
+
+          <!-- Intro film card: the whole card is one button that opens the video pop-up (poster: js/data.js videoPoster) -->
+          <button type="button" class="video-card" id="videoOpen" aria-haspopup="dialog" aria-label="Play Simran's 15-second intro video">
+            <span class="video-card-media" data-reveal="fade">
+              <img src="film/simran-explainer-1080x1080-poster.jpg" alt="" width="1080" height="1080" loading="lazy" />
+              <span class="video-card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+            </span>
+            <span class="video-card-caption" aria-hidden="true">&#9654; 15-second intro &middot; sound on</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION & TRAINING (id="team" kept) ================= -->
+    <section class="team" id="team" aria-labelledby="teamTitle">
+      <div class="container">
+        <p class="section-label reveal-up" data-reveal="type">My Journey</p>
+        <h2 class="team-title reveal-up" id="teamTitle" data-reveal="decode">Education &amp; Training</h2>
+
+        <!-- Icon sprite (referenced with <use>, used by the footer icons) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+          <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></symbol>
+          <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+          <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></g></symbol>
+        </svg>
+
+        <div class="team-grid">
+          <!-- Card 1: training (swap images/training.jpg; Unsplash fallback if missing) -->
+          <article class="team-card reveal-up" style="--delay: 0s">
+            <div class="team-photo">
+              <img
+                src="images/training.jpg"
+                data-fallback="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&h=1000&q=80" onerror="imgFallback(this)"
+                alt="Trainees learning web development on laptops during a training session"
+                width="700" height="700" loading="lazy" />
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Web Development Training</h3>
+              <p class="team-role">Professional Training Program &middot; 2026 &ndash; Present</p>
+              <div class="team-bio">
+                <p>Hands-on training in modern front-end development, covering semantic HTML, CSS layouts with Flexbox and Grid, JavaScript basics and responsive design.</p>
+                <p>Every module ends with a real project, reviewed by experienced developers, so I learn to write clean code and meet real deadlines.</p>
+              </div>
+              <a href="files/training-certificate.pdf" class="service-link team-link" target="_blank" rel="noopener noreferrer">View Certificate<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 2: education (swap images/education.jpg; Unsplash fallback if missing) -->
+          <article class="team-card reveal-up" style="--delay: .2s">
+            <div class="team-photo">
+              <img
+                src="images/education.jpg"
+                data-fallback="https://images.unsplash.com/photo-1627556704302-624286467c65?auto=format&fit=crop&w=1000&h=1000&q=80" onerror="imgFallback(this)"
+                alt="Graduation cap held up in front of a university building"
+                width="700" height="700" loading="lazy" />
+            </div>
+            <div class="team-info">
+              <h3 class="team-name">Bachelor of Computer Applications (BCA)</h3>
+              <p class="team-role">Punjabi University, Patiala &middot; 2022 &ndash; 2025</p>
+              <div class="team-bio">
+                <p>Built a strong foundation in programming, databases, computer networks and software engineering.</p>
+                <p>My final-year project was a responsive college event website, which is where my interest in web development really started.</p>
+              </div>
+              <a href="files/degree.pdf" class="service-link team-link" target="_blank" rel="noopener noreferrer">View Degree<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MY SKILLS (id="services" kept) ================= -->
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <p class="section-label reveal-up" data-reveal="type">My Skills</p>
+        <h2 class="services-title reveal-up" id="servicesTitle" data-reveal="decode">What I Can Do for You</h2>
+
+        <div class="services-grid">
+          <!-- Card 1: UI Design -->
+          <div class="service-item reveal-up" style="--delay: 0s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 44 54" aria-hidden="true">
+                <rect x="2" y="2" width="40" height="50" rx="4" fill="currentColor"/>
+                <path d="M10 2h9v15l-4.5-3.5L10 17z" class="icon-cut"/>
+                <path d="M7 46l11-14 7 8.5 4.5-5.5L38 46z" class="icon-cut"/>
+              </svg>
+              <h3 class="service-title">UI Design</h3>
+              <p class="service-text">Clean, modern page layouts with good spacing, typography and colors that make a brand look professional.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+
+          <!-- Card 2: Front-End Development -->
+          <div class="service-item reveal-up" style="--delay: .15s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 64 50" aria-hidden="true">
+                <rect x="8.5" y="4.5" width="47" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                <path d="M0 40h64v3a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="currentColor"/>
+                <circle cx="32" cy="43.5" r="1.6" class="icon-cut"/>
+              </svg>
+              <h3 class="service-title">Front-End Development</h3>
+              <p class="service-text">Turning designs into working websites with semantic HTML, modern CSS and JavaScript.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+
+          <!-- Card 3: Landing Pages -->
+          <div class="service-item reveal-up" style="--delay: .3s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 50 50" aria-hidden="true">
+                <path d="M25 2l23 16-23 16L2 18z" fill="currentColor"/>
+                <path d="M6 26.5l19 13.2 19-13.2 4 2.8-23 16.2L2 29.3z" fill="currentColor"/>
+              </svg>
+              <h3 class="service-title">Landing Pages</h3>
+              <p class="service-text">Single-page websites for businesses, events and offers, built to turn visitors into enquiries.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+
+          <!-- Card 4: Responsive Design -->
+          <div class="service-item reveal-up" style="--delay: 0s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 30 50" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="25" height="45" rx="5" fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M2.5 38h25v4.5a5 5 0 0 1-5 5h-15a5 5 0 0 1-5-5z" fill="currentColor"/>
+                <circle cx="15" cy="42.8" r="2" class="icon-cut"/>
+              </svg>
+              <h3 class="service-title">Responsive Design</h3>
+              <p class="service-text">Websites that look and work perfectly on phones, tablets and desktops.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+
+          <!-- Card 5: Website Content -->
+          <div class="service-item reveal-up" style="--delay: .15s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 56 56" aria-hidden="true">
+                <!-- Horizontal pencil rotated so the tip points bottom-left -->
+                <g transform="rotate(-45 28 28)" fill="currentColor">
+                  <path d="M2 28l12-9v18z"/>
+                  <rect x="16" y="19" width="28" height="18"/>
+                  <rect x="46" y="19" width="9" height="18" rx="2.5"/>
+                </g>
+              </svg>
+              <h3 class="service-title">Website Content</h3>
+              <p class="service-text">Writing clear, simple website text that explains what a business does and why customers should choose it.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+
+          <!-- Card 6: Basic SEO -->
+          <div class="service-item reveal-up" style="--delay: .3s">
+            <article class="service-card">
+              <span class="trace" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="service-icon" viewBox="0 0 50 50" aria-hidden="true">
+                <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="6"/>
+                <path d="M30.5 30.5L45 45" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+              <h3 class="service-title">Basic SEO</h3>
+              <p class="service-text">Page titles, descriptions, headings and fast-loading pages that help websites show up on Google.</p>
+              <a href="#work" class="service-link">See Projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TERMINAL (between My Skills and My Projects) =================
+         The script lives in js/data.js (terminal). Without JavaScript or with reduced motion the whole transcript
+         shows as plain text; js/animations.js types it line by line when it scrolls into view. -->
+    <section class="terminal-section" id="terminal" aria-labelledby="terminalTitle">
+      <div class="container">
+        <h2 class="sr-only" id="terminalTitle">Quick facts</h2>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p class="terminal-title" data-p="terminal-title">simran@portfolio: ~</p>
+            <div class="terminal-actions"></div>
+          </div>
+          <pre class="terminal-body"><code class="terminal-code"><span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">whoami</span></span>
+<span class="t-line t-out">Simran Kaur – Trainee Web Developer, Sangrur</span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">cat skills.txt</span></span>
+<span class="t-line t-out">HTML5 · CSS3 · JavaScript · Bootstrap · Git · SEO</span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">ls projects/</span></span>
+<span class="t-line t-out"><a href="#project-1">restaurant-website/</a>  <a href="#project-2">fitness-landing/</a>  <a href="#project-3">coaching-institute/</a></span>
+<span class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">echo $STATUS</span></span>
+<span class="t-line t-out">Available for internships &amp; junior roles</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MY PROJECTS (id="work" kept) =================
+         TODO: replace the images with real screenshots of the trainee's projects
+         (images/project-1a.jpg ... project-3b.jpg) and set each "View Project" link. -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <p class="section-label is-center reveal-up" data-reveal="type">My Projects</p>
+        <h2 class="work-title reveal-up" id="workTitle" data-reveal="decode">Projects I Built During My Training</h2>
+
+        <!-- Project 1: images scroll, details stick -->
+        <article id="project-1" class="work-project">
+          <div class="work-media">
+            <div class="work-frame is-tall reveal-fade">
+              <img src="images/project-1a.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Restaurant Website project screenshot: home page" loading="lazy" style="object-position: 50% 50%" />
+            </div>
+            <div class="work-frame is-portrait reveal-fade">
+              <img src="images/project-1b.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Restaurant Website project screenshot: menu page" loading="lazy" style="object-position: 50% 50%" />
+            </div>
+          </div>
+
+          <div class="work-details reveal-right">
+            <h3 class="work-name">Restaurant Website</h3>
+            <p class="work-desc">A 5-page website for a local restaurant, with a menu, photo gallery, table booking form and Google Maps location.</p>
+            <p class="work-role"><strong>Built with:</strong> HTML, CSS, JavaScript</p>
+            <blockquote class="work-quote">Simran paid great attention to detail. The menu page is clean, loads fast and works perfectly on mobile. Great work for a first full project!</blockquote>
+            <div class="work-author">
+              <img src="images/trainer.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="45" height="45" loading="lazy" />
+              <span>&mdash; Gurpreet Singh<span class="author-role">, Senior Developer &amp; Trainer</span></span>
+            </div>
+            <!-- TODO: link to the live project -->
+            <a href="#" class="service-link work-link">View Project<span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <!-- Project 2 (mirrored): details left & sticky, images right -->
+        <article id="project-2" class="work-project project--reverse">
+          <div class="work-media">
+            <div class="work-frame is-portrait reveal-fade">
+              <img src="images/project-2a.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Fitness Studio Landing Page project screenshot: hero section" loading="lazy" style="object-position: 40% 50%" />
+            </div>
+            <div class="work-frame is-tall reveal-fade">
+              <img src="images/project-2b.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Fitness Studio Landing Page project screenshot: pricing plans on mobile" loading="lazy" style="object-position: 50% 50%" />
+            </div>
+          </div>
+
+          <div class="work-details reveal-left">
+            <h3 class="work-name">Fitness Studio Landing Page</h3>
+            <p class="work-desc">A bold, one-page website for a gym, with class timings, trainer profiles, pricing plans and a WhatsApp enquiry button.</p>
+            <p class="work-role"><strong>Built with:</strong> HTML, CSS, Bootstrap</p>
+            <blockquote class="work-quote">She understood the brief quickly and delivered a landing page that looks professional and is easy for customers to use.</blockquote>
+            <div class="work-author">
+              <img src="images/trainer.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="45" height="45" loading="lazy" />
+              <span>&mdash; Gurpreet Singh<span class="author-role">, Senior Developer &amp; Trainer</span></span>
+            </div>
+            <!-- TODO: link to the live project -->
+            <a href="#" class="service-link work-link">View Project<span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+
+        <!-- Project 3 (odd, normal): images left, details right & sticky -->
+        <article id="project-3" class="work-project">
+          <div class="work-media">
+            <div class="work-frame is-tall reveal-fade">
+              <img src="images/project-3a.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Coaching Institute Website project screenshot: courses page" loading="lazy" style="object-position: 35% 50%" />
+            </div>
+            <div class="work-frame is-portrait reveal-fade">
+              <img src="images/project-3b.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=80" onerror="imgFallback(this)"
+                   alt="Coaching Institute Website project screenshot: admission enquiry form" loading="lazy" style="object-position: 60% 50%" />
+            </div>
+          </div>
+
+          <div class="work-details reveal-right">
+            <h3 class="work-name">Coaching Institute Website</h3>
+            <p class="work-desc is-long">A website for a coaching institute, with course details, a results section, student testimonials and an admission enquiry form.</p>
+            <p class="work-role"><strong>Built with:</strong> HTML, CSS, JavaScript, Git</p>
+            <blockquote class="work-quote">Well-structured code and a smooth, responsive layout. Simran is improving fast with every project.</blockquote>
+            <div class="work-author">
+              <img src="images/trainer.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="45" height="45" loading="lazy" />
+              <span>&mdash; Gurpreet Singh<span class="author-role">, Senior Developer &amp; Trainer</span></span>
+            </div>
+            <!-- TODO: link to the live project -->
+            <a href="#" class="service-link work-link">View Project<span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FEEDBACK (id="testimonials" kept) ================= -->
+    <section class="testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <p class="section-label is-center reveal-up" data-reveal="type">Feedback</p>
+        <h2 class="testimonials-title reveal-up" id="testimonialsTitle" data-reveal="decode">What People Say About My Work</h2>
+
+        <div class="testimonials-grid">
+          <!-- Testimonial 1 -->
+          <figure class="testimonial reveal-up" style="--delay: 0s">
+            <blockquote class="work-quote">Simran is one of the most dedicated trainees in our batch. She asks the right questions and always delivers on time.</blockquote>
+            <figcaption class="work-author">
+              <img src="images/trainer.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="42" height="42" loading="lazy" />
+              <span>&mdash; <span class="author-name">Gurpreet Singh</span><span class="author-role">, Trainer</span></span>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 2 -->
+          <figure class="testimonial reveal-up" style="--delay: .15s">
+            <blockquote class="work-quote">She built a website for my bakery during her training. It looks great and customers now contact us directly on WhatsApp.</blockquote>
+            <figcaption class="work-author">
+              <img src="images/feedback-2.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="42" height="42" loading="lazy" />
+              <span>&mdash; <span class="author-name">Manpreet Kaur</span><span class="author-role">, Bakery Owner</span></span>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 3 -->
+          <figure class="testimonial reveal-up" style="--delay: .3s">
+            <blockquote class="work-quote">Working with Simran on our group project was easy. She&rsquo;s organised, helpful and writes clean code.</blockquote>
+            <figcaption class="work-author">
+              <img src="images/feedback-3.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="42" height="42" loading="lazy" />
+              <span>&mdash; <span class="author-name">Arjun Mehta</span><span class="author-role">, Fellow Trainee</span></span>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 4 -->
+          <figure class="testimonial reveal-up" style="--delay: .45s">
+            <blockquote class="work-quote">Quick learner with a good eye for design. She takes feedback well and applies it straight away.</blockquote>
+            <figcaption class="work-author">
+              <img src="images/feedback-4.jpg"
+                   data-fallback="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&h=120&q=80" onerror="imgFallback(this)"
+                   alt="" width="42" height="42" loading="lazy" />
+              <span>&mdash; <span class="author-name">Rohit Bansal</span><span class="author-role">, Team Lead</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ME ================= -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <!-- Card overlaps into the footer below (see --contact-overlap) -->
+        <div class="contact-card reveal-up">
+          <p class="section-label is-center" data-reveal="type">Let&rsquo;s Work Together</p>
+          <h2 class="contact-title has-intro" id="contactTitle" data-reveal="decode">Contact Me</h2>
+          <p class="contact-intro">Looking for an internship, a junior developer or a new website? Send me a message and I&rsquo;ll reply within 24 hours.</p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row-2">
+              <div>
+                <label class="sr-only" for="cfFirst">First name</label>
+                <input class="form-field" id="cfFirst" name="first" type="text" placeholder="First name" autocomplete="given-name" required />
+              </div>
+              <div>
+                <label class="sr-only" for="cfLast">Last name</label>
+                <input class="form-field" id="cfLast" name="last" type="text" placeholder="Last name" autocomplete="family-name" />
+              </div>
+            </div>
+
+            <div>
+              <label class="sr-only" for="cfEmail">Email</label>
+              <input class="form-field" id="cfEmail" name="email" type="email" placeholder="Email" autocomplete="email" required />
+            </div>
+
+            <div>
+              <label class="sr-only" for="cfReason">Reason</label>
+              <select class="form-field form-select" id="cfReason" name="reason">
+                <option value="">What&rsquo;s it about? (optional)</option>
+                <option>Internship</option>
+                <option>Junior role</option>
+                <option>Freelance website</option>
+                <option>Just saying hi</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="sr-only" for="cfMessage">Message</label>
+              <textarea class="form-field" id="cfMessage" name="message" placeholder="Message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-send"><span class="btn-label">Send Message</span></button>
+            <p class="form-alt"><a href="mailto:simran.demo@example.com" class="form-email-link" data-p="email-link">Prefer email?</a></p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: About -->
+        <div class="footer-col reveal-up" style="--delay: 0s">
+          <h3 class="footer-heading" data-p="name">Simran Kaur</h3>
+          <p class="footer-text" data-p="footer-about">Trainee Web Developer from Sangrur, Punjab. Open to internships, junior roles and freelance website projects.</p>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <nav class="footer-col reveal-up" style="--delay: .15s" aria-label="Footer navigation">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-nav">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#services">Skills</a></li>
+            <li><a href="#work">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Get In Touch -->
+        <div class="footer-col footer-col--contact reveal-up" style="--delay: .3s">
+          <h3 class="footer-heading">Get In Touch</h3>
+          <ul class="footer-nav footer-contact">
+            <li>Email: <a href="mailto:simran.demo@example.com" data-p="email">simran.demo@example.com</a></li>
+            <!-- TODO: replace with the trainee's own phone number -->
+            <li>Phone: <a href="tel:+919803678818" data-p="phone">+91 98036 78818</a></li>
+            <li>Location: <span data-p="location">Sangrur, Punjab</span></li>
+          </ul>
+          <a href="files/simran-kaur-cv.pdf" class="btn-primary btn-subscribe footer-cv" data-p="cv" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Social icons (reuse the SVG sprite from the Education & Training section) + copyright -->
+      <div class="footer-bottom">
+        <!-- TODO: replace "#" with real profile URLs and add target="_blank" rel="noopener noreferrer" -->
+        <div class="footer-social">
+          <a href="#" aria-label="Simran Kaur on GitHub" data-p-social="github" data-p-label="{name} on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a href="mailto:simran.demo@example.com" aria-label="Email Simran Kaur" data-p="email" data-p-label="Email {name}"><svg aria-hidden="true"><use href="#i-email"/></svg></a>
+          <a href="#" aria-label="Simran Kaur on Instagram" data-p-social="instagram" data-p-label="{name} on Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Simran Kaur on LinkedIn" data-p-social="linkedin" data-p-label="{name} on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; <span id="year">2026</span> <span data-p="name">Simran Kaur</span>. Website by <a class="credit-link" href="https://budgetwebcreator.web.app" target="_blank" rel="noopener noreferrer">Budget Web Creator</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BACK TO TOP ================= -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h2v2H6zM4 3h6v2H4zM2 5h4v2H2zM8 5h4v2H8zM6 5h2v8H6z"/></svg>
+  </button>
+
+  <!-- ===== DEMO COLOR PICKER – delete this block before going live ===== -->
+  <div class="demo-picker" id="demoPicker">
+    <div class="demo-picker-panel" id="demoPickerPanel" role="group" aria-label="Accent color">
+      <span class="demo-picker-title">Accent color</span>
+      <!-- Any custom accent must reach 4.5:1 against white. Check at webaim.org/resources/contrastchecker -->
+      <button type="button" class="demo-swatch" style="--swatch:#0066FF" data-color="#0066FF" aria-label="Blue" aria-pressed="false"></button>
+      <button type="button" class="demo-swatch" style="--swatch:#7C3AED" data-color="#7C3AED" aria-label="Purple" aria-pressed="false"></button>
+      <button type="button" class="demo-swatch" style="--swatch:#047857" data-color="#047857" aria-label="Green" aria-pressed="false"></button>
+      <button type="button" class="demo-swatch" style="--swatch:#C2410C" data-color="#C2410C" aria-label="Orange" aria-pressed="false"></button>
+      <button type="button" class="demo-swatch" style="--swatch:#BE185D" data-color="#BE185D" aria-label="Pink" aria-pressed="false"></button>
+      <button type="button" class="demo-swatch" style="--swatch:#0E7490" data-color="#0E7490" aria-label="Teal" aria-pressed="false"></button>
+    </div>
+    <button type="button" class="demo-picker-btn" aria-label="Change accent color (demo)" aria-expanded="false" aria-controls="demoPickerPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="14.5" cy="7" r="1" fill="currentColor"/><circle cx="17" cy="11" r="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <!-- ===== END DEMO COLOR PICKER ===== -->
+
+  <!-- ================= VIDEO MODAL ================= -->
+  <!-- The 15-second explainer film (film/, made in film/explainer/ with HyperFrames). Its file names are set in js/data.js
+       (videoSrc, videoPoster, videoVertical). It has music but no speech: #videoDesc gives screen readers its on-screen
+       words, and "Read the text" shows them to everyone. -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Intro video" aria-describedby="videoHint" aria-hidden="true" inert>
+    <div class="video-box">
+      <button class="video-close" id="videoClose" aria-label="Close video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <!-- Escape can't reach the page while focus is inside the video's own controls (the browser keeps it): tell screen reader users the way out -->
+      <p class="sr-only" id="videoHint">Press Shift+Tab then Enter to close</p>
+      <div class="video-frame" id="videoFrame">
+        <video id="introVideo" controls playsinline preload="none" poster="film/simran-explainer-1080x1080-poster.jpg" aria-describedby="videoDesc">
+          <source src="film/simran-explainer-1080x1080.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="video-sound" id="videoSound" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          Tap for sound
+        </button>
+      </div>
+      <button type="button" class="video-text-toggle" id="videoTextToggle" aria-expanded="false" aria-controls="videoText">Read the text</button>
+      <div class="video-text" id="videoText" hidden>
+        <p>need a website built? · MEET SIMRAN. · HTML. · CSS GRID. · JAVASCRIPT. · learned by building · RESPONSIVE · fits every screen · restaurant site · gym landing page · coaching institute site · CLEAN CODE. · GIT. · SHOWS UP ON GOOGLE. · every project reviewed by mentors · AVAILABLE FOR INTERNSHIPS &amp; JUNIOR ROLES. · Simran. · say hi on WhatsApp →</p>
+      </div>
+      <p class="sr-only" id="videoDesc">A 15-second animated introduction with music and no speech. The words on screen, in order: need a website built? Meet Simran. HTML. CSS Grid. JavaScript. Learned by building. Responsive: fits every screen. Three projects: restaurant site, gym landing page, coaching institute site. Clean code. Git. Shows up on Google. Every project reviewed by mentors. Available for internships and junior roles. Simran. Say hi on WhatsApp.</p>
+    </div>
+    <span class="focus-guard" tabindex="0" aria-hidden="true"></span>
+  </div>
+
+  <!-- Scripts (all deferred, run in this order): GSAP 3.15.1 + ScrollTrigger + ScrambleText (local copies) -> data.js (all editable content)
+       -> particles.js (particle headline, no library) -> main.js (core behaviour) -> features.js (dynamic tools)
+       -> animations.js (motion). Everything still works if GSAP, particles.js or animations.js fails to load. -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/ScrambleTextPlugin.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

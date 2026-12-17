@@ -1,0 +1,9 @@
+{
+ "drive_db": 8.25,
+ "limiter_max_gr_db": 10.3,
+ "music_comp_max_gr_db": 5.4,
+ "duck_db": -4.0,
+ "premaster_I": -12.4,
+ "premaster_TP": -1.4,
+ "gap_db": 11.0
+}

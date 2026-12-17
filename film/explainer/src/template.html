@@ -1,0 +1,636 @@
+<!doctype html>
+<!-- GENERATED from src/template.html by src/build.mjs ({{FORMAT}} {{W}}×{{H}}). Edit the template, then run: node src/build.mjs -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <title>Simran Kaur – explainer ({{FORMAT}})</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/baked/caveat-pen.js"></script>
+    <style>
+      /* Fonts (all SIL OFL 1.1, licences in assets/fonts/): Roboto + JetBrains Mono from the Accent site, Anton for the
+         kinetic type, Caveat for the handwriting (its pen strokes are baked in assets/baked/caveat-pen.js). */
+      @font-face { font-family: "Roboto"; src: url("assets/fonts/Roboto-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      :root {
+        --paper: #f7f4ee;
+        --ink: #111111;
+        --charcoal: #16181d;
+        --a1: #0066ff;
+        --a2: #e4572e;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #bg { position: absolute; inset: 0; background: var(--paper); }
+      #stage { position: absolute; inset: 0; }
+      .beat { position: absolute; inset: 0; }
+      .beat.dark { color: var(--paper); }
+      .anton { position: absolute; font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; white-space: nowrap; color: var(--ink); }
+      .dark .anton { color: var(--paper); }
+      .line { display: block; white-space: nowrap; line-height: 1.08; }
+      .ch, .word { display: inline-block; transform-origin: 50% 100%; }
+      .note { position: absolute; left: 0; top: 0; }
+      .note svg, .marks { overflow: visible; display: block; }
+      .marks { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; }
+      .marks path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .card { position: absolute; transform-origin: 50% 60%; }
+      .card-fill { position: absolute; inset: 0; background: #ffffff; border-radius: 14px; }
+      #logo { position: absolute; font-family: "Roboto", sans-serif; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; line-height: 1; }
+      #logo-cursor { display: inline-block; font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 0.5em; color: var(--a1); margin-left: 0.06em; vertical-align: 0.04em; }
+      .ball { position: absolute; left: 0; top: 0; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: var(--a1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-fps="30" data-width="{{W}}" data-height="{{H}}">
+      <div id="bg"></div>
+      <div id="stage">
+        <!-- 1 · 0.0–1.8 light: the question -->
+        <div id="b1" class="beat clip" data-start="0" data-duration="1.8" data-track-index="1">
+          <div id="b1-note" class="note" data-text="need a website built?"></div>
+          <svg id="b1-marks" class="marks"><path id="b1-underline" /></svg>
+        </div>
+        <!-- 2 · 1.8–3.6 light: MEET SIMRAN. (the ball is the full stop) -->
+        <div id="b2" class="beat clip" data-start="1.8" data-duration="1.8" data-track-index="1">
+          <div id="b2-title" class="anton" data-lines="MEET|SIMRAN"></div>
+        </div>
+        <!-- 3 · 3.6–5.4 dark: what she learned, one word per bounce -->
+        <div id="b3" class="beat dark clip" data-start="3.6" data-duration="1.8" data-track-index="1">
+          <div id="b3-w1" class="anton">HTML.</div>
+          <div id="b3-w2" class="anton">CSS GRID.</div>
+          <div id="b3-w3" class="anton">JAVASCRIPT.</div>
+          <div id="b3-note" class="note" data-text="learned by building"></div>
+        </div>
+        <!-- 4 · 5.4–7.2 light: RESPONSIVE folds into a phone -->
+        <div id="b4" class="beat clip" data-start="5.4" data-duration="1.8" data-track-index="1">
+          <div id="b4-word" class="anton">RESPONSIVE</div>
+          <svg id="b4-marks" class="marks"><path id="b4-phone" /><path id="b4-speaker" /></svg>
+          <div id="b4-note" class="note" data-text="fits every screen"></div>
+        </div>
+        <!-- 5 · 7.2–9.0 light: three projects -->
+        <div id="b5" class="beat clip" data-start="7.2" data-duration="1.8" data-track-index="1">
+          <div id="b5-c1" class="card"><div class="card-fill"></div></div>
+          <div id="b5-c2" class="card"><div class="card-fill"></div></div>
+          <div id="b5-c3" class="card"><div class="card-fill"></div></div>
+          <svg id="b5-marks" class="marks"><path id="b5-o1" /><path id="b5-o2" /><path id="b5-o3" /></svg>
+          <div id="b5-l1" class="note" data-text="restaurant site"></div>
+          <div id="b5-l2" class="note" data-text="gym landing page"></div>
+          <div id="b5-l3" class="note" data-text="coaching|institute site"></div>
+        </div>
+        <!-- 6 · 9.0–10.8 dark: how she works -->
+        <div id="b6" class="beat dark clip" data-start="9" data-duration="1.8" data-track-index="1">
+          <div id="b6-title" class="anton"></div>
+          <div id="b6-note" class="note" data-text="every project reviewed by mentors"></div>
+        </div>
+        <!-- 7 · 10.8–12.6 light: available -->
+        <div id="b7" class="beat clip" data-start="10.8" data-duration="1.8" data-track-index="1">
+          <div id="b7-title" class="anton"></div>
+          <svg id="b7-marks" class="marks"><path id="b7-circle" /></svg>
+        </div>
+        <!-- 8 · 12.6–15.0 light: the wordmark "Simran." -->
+        <div id="b8" class="beat clip" data-start="12.6" data-duration="2.4" data-track-index="1">
+          <div id="logo"><span id="logo-text"></span><span id="logo-cursor">&#9608;</span></div>
+          <div id="b8-note" class="note" data-text="say hi on WhatsApp"></div>
+          <svg id="b8-marks" class="marks"><path id="b8-arrow" /><path id="b8-arrowhead" /></svg>
+        </div>
+        <!-- The ball: the accent full stop of the wordmark, with three onion-skin ghosts -->
+        <div id="balls" class="clip" data-start="0" data-duration="15" data-track-index="2" data-layout-ignore>
+          <div id="ghost3" class="ball"></div>
+          <div id="ghost2" class="ball"></div>
+          <div id="ghost1" class="ball"></div>
+          <div id="ball" class="ball"></div>
+        </div>
+      </div>
+      <!-- Generated soundtrack (music + effects, src/audio.py); mastered and re-muxed after the render -->
+      <audio id="mix" class="clip" data-start="0" data-duration="15" data-track-index="3" data-volume="1" src="assets/audio/mix-{{FORMAT}}.wav"></audio>
+    </div>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        var FORMAT = "{{FORMAT}}", W = {{W}}, H = {{H}};
+        var C = { paper: "#f7f4ee", ink: "#111111", charcoal: "#16181d", a1: "#0066ff", a2: "#e4572e" };
+        var R = 16; // ball radius
+
+        /* ================= LAYOUT (all positions in px; the vertical version keeps every word inside the
+           Reels/TikTok/Shorts clear area: x 120–780, y 300–1240) ================= */
+        var L = FORMAT === "square" ? {
+          box: { x: 100, y: 110, w: 880, h: 860 },
+          b1: { size: 96, lines: ["need a website built?"], cx: 540, y: 520 },
+          b2: { maxSize: 290, cy: 560 },
+          b3: { x: 110, y: 170, maxW: 820, gap: 18, maxSize: 170, note: { size: 60, x: 110, y: 905 } },
+          b4: { cy: 430, maxW: 640, stretch: 1.48, phone: { w: 250, h: 450 }, note: { size: 62, cx: 540, y: 820 } },
+          b5: { cards: [[90, 230], [330, 460], [570, 690]], cw: 420, ch: 190, label: 48 },
+          b6: { lines: ["CLEAN CODE.", "GIT.", "SHOWS UP ON GOOGLE"], x: 110, y: 200, maxW: 840, maxSize: 160, note: { size: 54, x: 110, y: 850 } },
+          b7: { lines: ["AVAILABLE", "FOR INTERNSHIPS", "& JUNIOR ROLES."], cx: 540, cy: 560, maxW: 860, maxSize: 190 },
+          b8: { size: 200, cx: 540, cy: 520, note: { size: 62, gap: 150 } },
+          g: 4800
+        } : {
+          box: { x: 120, y: 300, w: 660, h: 940 },
+          b1: { size: 104, lines: ["need a", "website built?"], cx: 450, y: 700 },
+          b2: { maxSize: 260, cy: 820 },
+          b3: { x: 120, y: 400, maxW: 650, gap: 26, maxSize: 160, note: { size: 66, x: 120, y: 1130 } },
+          b4: { cy: 650, maxW: 560, stretch: 1.38, phone: { w: 330, h: 600 }, note: { size: 68, cx: 450, y: 1150 } },
+          b5: { cards: [[120, 370], [210, 650], [300, 930]], cw: 480, ch: 210, label: 56 },
+          b6: { lines: ["CLEAN CODE.", "GIT.", "SHOWS UP", "ON GOOGLE"], x: 120, y: 360, maxW: 650, maxSize: 160, note: { size: 60, x: 120, y: 1100, lines: ["every project", "reviewed by mentors"] } },
+          b7: { lines: ["AVAILABLE", "FOR", "INTERNSHIPS", "& JUNIOR", "ROLES."], cx: 450, cy: 780, maxW: 650, maxSize: 190 },
+          b8: { size: 190, cx: 450, cy: 740, note: { size: 66, gap: 160 } },
+          g: 4800
+        };
+
+        var $ = function (s) { return document.querySelector(s); };
+        var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+        // seeded PRNG (mulberry32): the marker wobble is the same on every render
+        var rng = function (seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+        var tl = gsap.timeline({ paused: true });
+        /* Sound cues: every hit is a timeline label; src/cues.mjs reads them and src/audio.py places each sound on it */
+        var CUES = [];
+        var cue = function (type, t, o) {
+          var name = type + "_" + CUES.length;
+          tl.addLabel(name, t);
+          CUES.push(Object.assign({ type: type, label: name }, o || {}));
+        };
+        window.__cues = CUES;
+        window.__cueTimes = function () { return CUES.map(function (c) { return Object.assign({ t: +tl.labels[c.label].toFixed(4) }, c); }); };
+
+        /* One dispatcher for everything drawn per frame (handwriting dashoffsets, the ball): a pure function of tl.time() */
+        var renders = [];
+        tl.eventCallback("onUpdate", function () { for (var i = 0; i < renders.length; i++) renders[i](tl.time()); });
+
+        /* ================= TEXT MEASURING ================= */
+        var mctx = document.createElement("canvas").getContext("2d");
+        var textW = function (txt, size, family, weight) { mctx.font = (weight || 400) + " " + size + "px " + family; return mctx.measureText(txt).width; };
+        // distance from a line box's top to its baseline, for line-height 1
+        var LH = 1.08; // line-height of stacked Anton lines (.line)
+        var baselineIn = function (size, family, weight, lh) {
+          mctx.font = (weight || 400) + " " + size + "px " + family;
+          var m = mctx.measureText("H");
+          return ((lh || 1) * size - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        };
+        var capH = function (size, family, weight) { mctx.font = (weight || 400) + " " + size + "px " + family; return mctx.measureText("H").actualBoundingBoxAscent; };
+        var fitSize = function (lines, maxW, maxSize, family, weight) {
+          var widest = Math.max.apply(null, lines.map(function (l) { return textW(l, 100, family, weight); }));
+          return Math.min(maxSize, Math.floor((maxW / widest) * 100));
+        };
+
+        /* ================= HANDWRITING (adapted from the HyperFrames registry block hw-write-title:
+           filled Caveat outlines revealed through masks of their baked centreline strokes, drawn in pen order
+           with a curvature-adaptive pen-velocity ease and short pen lifts) ================= */
+        var penEase = function (pathEl) {
+          var Lp = pathEl.getTotalLength();
+          if (!(Lp > 0)) return { ease: function (t) { return t; }, ink: 1, len: 0 };
+          var PRE = 40, pts = [], i;
+          for (i = 0; i <= PRE; i++) pts.push(pathEl.getPointAtLength((Lp * i) / PRE));
+          var curv = [0];
+          for (i = 1; i < PRE; i++) {
+            var ax = pts[i].x - pts[i - 1].x, ay = pts[i].y - pts[i - 1].y, bx = pts[i + 1].x - pts[i].x, by = pts[i + 1].y - pts[i].y;
+            var la = Math.hypot(ax, ay) || 1e-6, lb = Math.hypot(bx, by) || 1e-6;
+            curv.push(Math.acos(clamp((ax * bx + ay * by) / (la * lb), -1, 1)) / ((la + lb) / 2));
+          }
+          curv.push(0);
+          var N = 30, times = [0], t = 0;
+          for (i = 1; i <= N; i++) {
+            var u = ((i - 0.5) / N) * PRE, i0 = Math.floor(u), f = u - i0;
+            var c = curv[Math.min(i0, PRE)] * (1 - f) + curv[Math.min(i0 + 1, PRE)] * f;
+            t += (Lp / N) / Math.max(1 / (1 + 140 * c), 0.22);
+            times.push(t);
+          }
+          for (i = 0; i <= N; i++) times[i] /= t;
+          return {
+            ink: t, len: Lp,
+            ease: function (p) {
+              if (p <= 0) return 0; if (p >= 1) return 1;
+              var lo = 0, hi = N;
+              while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (times[mid] <= p) lo = mid; else hi = mid; }
+              return (lo + (p - times[lo]) / ((times[hi] - times[lo]) || 1e-9)) / N;
+            }
+          };
+        };
+        var noteSeq = 0;
+        // Builds the note's glyphs; o: size (px), lines, color, align ("left"|"center"), x, y (baseline of the first line; x = left or centre)
+        var buildNote = function (el, o) {
+          var table = window.__hwPenCaveat, ns = "http://www.w3.org/2000/svg", k = o.size / 1000;
+          var lines = o.lines || el.getAttribute("data-text").split("|");
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("width", W); svg.setAttribute("height", H);
+          svg.style.position = "absolute"; svg.style.left = "0"; svg.style.top = "0";
+          var strokes = [], glyphPos = [], lh = 1.18;
+          lines.forEach(function (text, li) {
+            var widthU = 0, ci;
+            for (ci = 0; ci < text.length; ci++) widthU += text[ci] === " " ? 300 : (table.glyphs[text[ci]] ? table.glyphs[text[ci]].adv : 450);
+            var x0 = o.align === "center" ? o.x - (widthU * k) / 2 : o.x, y0 = o.y + li * o.size * lh;
+            var g = document.createElementNS(ns, "g");
+            g.setAttribute("transform", "translate(" + x0 + "," + y0 + ") scale(" + k + ")");
+            var x = 0;
+            for (ci = 0; ci < text.length; ci++) {
+              var ch = text[ci], gl = table.glyphs[ch];
+              if (ch === " " || !gl) { x += 300; continue; }
+              var gg = document.createElementNS(ns, "g"), id = "nm" + noteSeq++;
+              gg.setAttribute("transform", "translate(" + x + ",0)");
+              var mask = document.createElementNS(ns, "mask");
+              mask.setAttribute("id", id); mask.setAttribute("maskUnits", "userSpaceOnUse");
+              mask.setAttribute("x", "-200"); mask.setAttribute("y", "-900"); mask.setAttribute("width", gl.adv + 400); mask.setAttribute("height", "1400");
+              gl.strokes.forEach(function (d) {
+                var mp = document.createElementNS(ns, "path");
+                mp.setAttribute("d", d); mp.setAttribute("fill", "none"); mp.setAttribute("stroke", "#fff");
+                mp.setAttribute("stroke-width", Math.max(30, Math.round(gl.stem * 1.35)));
+                mp.setAttribute("stroke-linecap", "round"); mp.setAttribute("stroke-linejoin", "round");
+                mask.appendChild(mp);
+                strokes.push(mp);
+              });
+              gg.appendChild(mask);
+              var op = document.createElementNS(ns, "path");
+              op.setAttribute("d", gl.outline); op.setAttribute("fill", o.color); op.setAttribute("mask", "url(#" + id + ")");
+              gg.appendChild(op);
+              g.appendChild(gg);
+              glyphPos.push({ ch: ch, x: x0 + x * k, w: gl.adv * k, line: li, y: y0 });
+              x += gl.adv;
+            }
+            svg.appendChild(g);
+          });
+          el.appendChild(svg);
+          return { strokes: strokes, glyphs: glyphPos, lines: lines, size: o.size };
+        };
+        // Writes a built note from t0 over dur seconds: per-stroke reveals in pen order, a pen-scribble cue per stroke
+        var writeNote = function (built, t0, dur, color) {
+          var lift = 0.025, metas = built.strokes.map(function (p) {
+            var pe = penEase(p);
+            p.setAttribute("stroke-dasharray", pe.len + " " + pe.len);
+            p.style.strokeDashoffset = pe.len; p.style.opacity = "0";
+            return { p: p, pe: pe, st: { v: 0 } };
+          });
+          var inkSum = metas.reduce(function (s, m) { return s + m.pe.ink; }, 0) || 1;
+          var drawT = Math.max(0.1, dur - lift * (metas.length - 1)), t = t0;
+          metas.forEach(function (m) {
+            var d = (m.pe.ink / inkSum) * drawT;
+            tl.fromTo(m.st, { v: 0 }, { v: 1, duration: d, ease: m.pe.ease, immediateRender: false }, t);
+            cue("pen", t, { dur: +d.toFixed(3), color: color });
+            t += d + lift;
+          });
+          renders.push(function () {
+            metas.forEach(function (m) { m.p.style.strokeDashoffset = m.pe.len * (1 - m.st.v); m.p.style.opacity = m.st.v > 0 ? "1" : "0"; });
+          });
+          return t - lift;
+        };
+
+        /* ================= MARKER STROKES (seeded hand wobble; drawn with stroke-dashoffset) ================= */
+        var wob = function (r, a) { return (r() * 2 - 1) * a; };
+        var pathFrom = function (pts) { // smooth Catmull-Rom through the points
+          var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+          for (var i = 0; i < pts.length - 1; i++) {
+            var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+            d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+              (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+          }
+          return d;
+        };
+        var scribbleLine = function (x0, x1, y, seed) { // a quick double-back underline
+          var r = rng(seed), pts = [], n = 7, i;
+          for (i = 0; i <= n; i++) pts.push([x0 + ((x1 - x0) * i) / n, y + wob(r, 5)]);
+          for (i = n - 1; i >= 1; i--) pts.push([x0 + ((x1 - x0) * i) / n + 10, y + 13 + wob(r, 5)]);
+          return pathFrom(pts);
+        };
+        var wobblyEllipse = function (cx, cy, rx, ry, seed) { // goes round a little more than once, like a real marker circle
+          var r = rng(seed), pts = [];
+          for (var i = 0; i <= 26; i++) { var a = -2.2 + (i / 24) * Math.PI * 2; pts.push([cx + Math.cos(a) * (rx + wob(r, 9)), cy + Math.sin(a) * (ry + wob(r, 7))]); }
+          return pathFrom(pts);
+        };
+        var wobblyRect = function (x, y, w, h, rad, seed) {
+          var r = rng(seed), pts = [], j = 3.5;
+          var corner = function (cx, cy, a0) { for (var s = 0; s <= 3; s++) { var a = a0 + (s / 3) * (Math.PI / 2); pts.push([cx + Math.cos(a) * rad + wob(r, j), cy + Math.sin(a) * rad + wob(r, j)]); } };
+          pts.push([x + rad, y + wob(r, j)]);
+          pts.push([x + w * 0.5, y + wob(r, j)]);
+          corner(x + w - rad, y + rad, -Math.PI / 2);
+          pts.push([x + w + wob(r, j), y + h * 0.5]);
+          corner(x + w - rad, y + h - rad, 0);
+          pts.push([x + w * 0.5, y + h + wob(r, j)]);
+          corner(x + rad, y + h - rad, Math.PI / 2);
+          pts.push([x + wob(r, j), y + h * 0.5]);
+          corner(x + rad, y + rad, Math.PI);
+          pts.push([x + rad + 14, y + wob(r, j) + 2]); // overlap past the start, as a marker does
+          return pathFrom(pts);
+        };
+        var drawStroke = function (pathEl, d, color, width, t0, dur, sound) {
+          pathEl.setAttribute("d", d);
+          pathEl.setAttribute("stroke", color); pathEl.setAttribute("stroke-width", width);
+          pathEl.setAttribute("pathLength", "100");
+          pathEl.setAttribute("stroke-dasharray", "100 120");
+          var st = { v: 0 };
+          tl.fromTo(st, { v: 0 }, { v: 1, duration: dur, ease: "power1.inOut", immediateRender: false }, t0);
+          renders.push(function () { pathEl.style.strokeDashoffset = 110 - 110 * st.v; pathEl.style.opacity = st.v > 0 ? 1 : 0; });
+          if (sound !== false) cue("pen", t0, { dur: dur, color: color, marker: true });
+        };
+
+        /* ================= KINETIC TYPE ================= */
+        var setLines = function (el, lines, size, align) {
+          el.innerHTML = lines.map(function (l) { return '<span class="line">' + l.split("").map(function (c) { return c === " " ? " " : '<span class="ch">' + c + "</span>"; }).join("") + "</span>"; }).join("");
+          el.style.fontSize = size + "px";
+          el.style.textAlign = align || "left";
+        };
+        // letters fall in, overlapping, smear-stretched on the way down, squash on landing, settle
+        var slamChars = function (chars, t0, gapT, pop) {
+          chars.forEach(function (c, i) {
+            var t = t0 + i * gapT;
+            tl.fromTo(c, { y: -260, scaleY: 1.55, scaleX: 0.78, opacity: 0 }, { y: 0, scaleY: 1.5, scaleX: 0.8, opacity: 1, duration: 0.16, ease: "power3.in", immediateRender: false }, t);
+            tl.to(c, { scaleY: 0.74, scaleX: 1.16, duration: 0.05, ease: "power2.out" }, t + 0.16);  // squash on contact
+            tl.to(c, { scaleY: 1, scaleX: 1, duration: 0.28, ease: "elastic.out(1, 0.45)" }, t + 0.21); // follow-through
+            if (pop) cue("pop", t + 0.16, { gain: 0.55 });
+          });
+        };
+        var hideAtStart = function (els) { tl.set(els, { opacity: 0 }, 0); };
+
+        /* ================= THE BALL: analytic physics (gravity-correct arcs between contacts, squash on contact,
+           stretch along the velocity in flight, onion skin when fast). Everything is a function of t. ================= */
+        var G = L.g, SEGS = [], CONTACTS = [];
+        var seg = function (s) { SEGS.push(s); return s; };
+        var arc = function (t0, x0, y0, t1, x1, y1) { // ballistic: x linear, y under gravity
+          var T = t1 - t0;
+          return seg({ kind: "arc", t0: t0, t1: t1, x0: x0, y0: y0, vx: (x1 - x0) / T, vy: (y1 - y0 - 0.5 * G * T * T) / T });
+        };
+        var dropTo = function (t0, x, yStart, yEnd) { var T = Math.sqrt((2 * (yEnd - yStart)) / G); arc(t0, x, yStart, t0 + T, x, yEnd); return t0 + T; };
+        var rest = function (t0, t1, x, y) { return seg({ kind: "rest", t0: t0, t1: t1, x: x, y: y }); };
+        var contact = function (t, x, y, sound) {
+          // impact speed (for the tap's pitch): from the arc that ends here
+          var a = SEGS.filter(function (s) { return s.kind === "arc" && Math.abs(s.t1 - t) < 1e-6; })[0];
+          var v = a ? Math.abs(a.vy + G * (a.t1 - a.t0)) : 0;
+          CONTACTS.push({ t: t, x: x, y: y });
+          if (sound !== false) cue("tap", t, { speed: Math.round(v) });
+        };
+        var ballAt = function (t) {
+          for (var i = 0; i < SEGS.length; i++) {
+            var s = SEGS[i];
+            if (t < s.t0 || t >= s.t1) continue;
+            var u = t - s.t0;
+            if (s.kind === "arc") return { on: true, x: s.x0 + s.vx * u, y: s.y0 + s.vy * u + 0.5 * G * u * u, vx: s.vx, vy: s.vy + G * u };
+            if (s.kind === "rest") return { on: true, x: s.x, y: s.y, vx: 0, vy: 0 };
+            if (s.kind === "roll") { var p = s.f(u / (s.t1 - s.t0)); return { on: true, x: s.x0 + (s.x1 - s.x0) * p, y: s.y, vx: (s.x1 - s.x0) * s.df(u / (s.t1 - s.t0)) / (s.t1 - s.t0), vy: 0, roll: true }; }
+          }
+          return { on: false };
+        };
+        var ballEl = $("#ball"), ghosts = [$("#ghost1"), $("#ghost2"), $("#ghost3")];
+        var place = function (el, st, t, alpha) {
+          if (!st.on) { el.style.opacity = 0; return; }
+          var sx = 1, sy = 1, rot = 0, y = st.y;
+          var near = null;
+          for (var i = 0; i < CONTACTS.length; i++) if (Math.abs(t - CONTACTS[i].t) < 0.055) near = CONTACTS[i];
+          if (near) {                                        // squash: flattened, bottom kept on the surface
+            var q = 1 - Math.abs(t - near.t) / 0.055;
+            sy = 1 - 0.42 * q * q; sx = 1 / Math.sqrt(sy) * (1 + 0.08 * q);
+            y = near.y + R * (1 - sy);
+          } else {
+            var sp = Math.hypot(st.vx, st.vy);               // stretch along the velocity in flight
+            var k = 1 + Math.min(0.45, sp / 3800);
+            rot = (Math.atan2(st.vy, st.vx) * 180) / Math.PI; sx = k; sy = 1 / Math.sqrt(k);
+            if (st.roll) { rot = 0; sx = 1 + Math.min(0.12, sp / 9000); sy = 1 / sx; }
+          }
+          el.style.opacity = alpha;
+          el.style.transform = "translate(" + st.x.toFixed(2) + "px," + y.toFixed(2) + "px) rotate(" + rot.toFixed(2) + "deg) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+        };
+        var renderBall = function (t) {
+          var st = ballAt(t);
+          place(ballEl, st, t, 1);
+          var fast = st.on && Math.hypot(st.vx, st.vy) > 1400;
+          [0.3, 0.17, 0.08].forEach(function (a, i) {           // onion skin: where it was 1, 2, 3 frames ago
+            var tg = t - (i + 1) / 30, sg = ballAt(tg);
+            if (fast && sg.on) place(ghosts[i], sg, tg, a); else ghosts[i].style.opacity = 0;
+          });
+        };
+
+        /* ================= BUILD ================= */
+        var build = function () {
+          // --- the ground: hard switches between paper and charcoal (instant, never a fade) ---
+          tl.set("#bg", { backgroundColor: C.paper }, 0);
+          [[3.6, C.charcoal], [5.4, C.paper], [9.0, C.charcoal], [10.8, C.paper]].forEach(function (s) { tl.set("#bg", { backgroundColor: s[1] }, s[0]); });
+          [3.6, 5.4, 9.0, 10.8].forEach(function (t) { cue("whoosh", t, {}); });
+          cue("music", 0, { section: "light" });
+          cue("music", 3.6, { section: "dark" });
+          cue("music", 5.4, { section: "light" });
+          cue("music", 9.0, { section: "dark" });
+          cue("music", 10.8, { section: "light" });
+          cue("music", 12.6, { section: "air" });
+
+          /* 1 · the question writes itself; a red scribble under "website built?" */
+          var n1 = buildNote($("#b1-note"), { size: L.b1.size, lines: L.b1.lines, color: C.a1, align: "center", x: L.b1.cx, y: L.b1.y - (L.b1.lines.length - 1) * L.b1.size * 0.6 });
+          var end1 = writeNote(n1, 0.12, 1.0, "a1");
+          var gl = n1.glyphs, wIdx = n1.lines[0].indexOf("website"), first = gl[wIdx] || gl[0], last = gl[gl.length - 1];
+          var ulY = last.y + L.b1.size * 0.22;
+          drawStroke($("#b1-underline"), scribbleLine(n1.lines.length > 1 ? gl.filter(function (g) { return g.line === 1; })[0].x : first.x, last.x + last.w, ulY, 11), C.a2, 7, end1 + 0.02, 0.28);
+          tl.to(["#b1-note", "#b1-marks"], { opacity: 0, scale: 0.94, transformOrigin: "50% 50%", duration: 0.16, ease: "power3.in" }, 1.62);   // leaves before the next idea
+          tl.set(["#b1-note", "#b1-marks"], { opacity: 1, scale: 1 }, 0);
+
+          /* 2 · MEET SIMRAN. — letters slam in; the ball drops in as the full stop and bounces once */
+          var t2 = $("#b2-title"), lines2 = ["MEET", "SIMRAN"];
+          var s2 = fitSize(["SIMRAN  "], L.box.w, L.b2.maxSize, "Anton");
+          setLines(t2, lines2, s2, "left");
+          var w2 = Math.max(textW("MEET", s2, "Anton"), textW("SIMRAN", s2, "Anton") + R * 2 + s2 * 0.06);
+          var left2 = (W - w2) / 2, top2 = L.b2.cy - s2 * LH;
+          t2.style.left = left2 + "px"; t2.style.top = top2 + "px";
+          var chars2 = Array.prototype.slice.call(t2.querySelectorAll(".ch"));
+          hideAtStart(chars2);
+          slamChars(chars2, 1.84, 0.055, true);
+          cue("drums", 1.84 + 0.16, { on: true });
+          var base2 = top2 + s2 * LH + baselineIn(s2, "Anton", 400, LH);   // baseline of "SIMRAN"
+          var dotX = left2 + textW("SIMRAN", s2, "Anton") + s2 * 0.04 + R;
+          var dotY = base2 - R;
+          var tA = dropTo(2.5, dotX, -60, dotY); contact(tA, dotX, dotY);
+          arc(tA, dotX, dotY, tA + 0.3, dotX, dotY); contact(tA + 0.3, dotX, dotY);
+          rest(tA + 0.3, 3.42, dotX, dotY);
+
+          /* 3 · dark: the ball takes off in a long arc; each landing stamps a word */
+          var s3 = fitSize(["JAVASCRIPT."], L.b3.maxW, L.b3.maxSize, "Anton");
+          var ws3 = ["#b3-w1", "#b3-w2", "#b3-w3"], hits3 = [3.95, 4.45, 4.95], cap3 = capH(s3, "Anton"), y3 = L.b3.y;
+          var prev = { t: 3.42, x: dotX, y: dotY };
+          ws3.forEach(function (sel, i) {
+            var el = $(sel), txt = el.textContent;
+            el.style.fontSize = s3 + "px"; el.style.left = L.b3.x + "px"; el.style.top = y3 + "px";
+            var bl = y3 + baselineIn(s3, "Anton"), endX = L.b3.x + textW(txt, s3, "Anton");
+            var hx = endX - textW("..", s3, "Anton") - R * 1.2, hy = bl - cap3 - R;   // lands on the top of the last letter
+            arc(prev.t, prev.x, prev.y, hits3[i], hx, hy); contact(hits3[i], hx, hy);
+            tl.fromTo(el, { opacity: 0, scaleY: 0.55, scaleX: 1.12, transformOrigin: "0% 100%" }, { opacity: 1, scaleY: 1, scaleX: 1, duration: 0.24, ease: "back.out(2.6)", immediateRender: false }, hits3[i]);
+            tl.set(el, { opacity: 0 }, 0);
+            cue("pop", hits3[i], { gain: 0.8 });
+            prev = { t: hits3[i], x: hx, y: hy };
+            y3 += s3 + L.b3.gap;
+          });
+          arc(prev.t, prev.x, prev.y, 5.42, W + 80, H * 0.62);       // off the frame, still airborne at the cut
+          var n3 = buildNote($("#b3-note"), { size: L.b3.note.size, color: C.a2, align: "left", x: L.b3.note.x, y: L.b3.note.y });
+          writeNote(n3, 4.1, 1.0, "a2");
+
+          /* 4 · RESPONSIVE pops in and stretches wide while the marker phone draws; as the outline finishes, the letters
+             fold into the phone one after another, left to right, and restack as "RESPON / SIVE" (the one primary move) */
+          var w4 = $("#b4-word"), word4 = "RESPONSIVE", s4 = fitSize([word4], L.b4.maxW, 220, "Anton"), ww4 = textW(word4, s4, "Anton");
+          var left4 = (W - ww4) / 2, top4 = L.b4.cy - s4 * 0.62, wc4 = W / 2, ly4 = top4 + s4 * 0.5;
+          w4.style.left = "0px"; w4.style.top = "0px"; w4.style.width = W + "px"; w4.style.height = H + "px"; w4.style.fontSize = s4 + "px";
+          w4.innerHTML = word4.split("").map(function (c) { return '<span class="ch b4-ch">' + c + "</span>"; }).join("");
+          var letters4 = Array.prototype.slice.call(w4.querySelectorAll(".b4-ch")), info4 = [], acc4 = 0;
+          letters4.forEach(function (sp, i) {   // each letter absolutely placed where it sits in the word
+            var lw = textW(word4.slice(0, i + 1), s4, "Anton") - acc4;
+            sp.style.position = "absolute"; sp.style.left = left4 + acc4 + "px"; sp.style.top = top4 + "px"; sp.style.transformOrigin = "50% 50%";
+            info4.push({ cx: left4 + acc4 + lw / 2, w: lw });
+            acc4 += lw;
+          });
+          tl.set(w4, { opacity: 1, scaleX: 1, scaleY: 1, transformOrigin: wc4 + "px " + ly4 + "px" }, 0);
+          tl.fromTo(w4, { scaleX: 0.25, scaleY: 1.5, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.14, ease: "power3.out", immediateRender: false }, 5.4);
+          cue("pop", 5.42, { gain: 0.9 }); cue("drums", 5.4, { on: true });
+          var st4 = L.b4.stretch;
+          letters4.forEach(function (sp, i) {   // stretches wide: letters spread and widen around the centre
+            tl.set(sp, { x: 0, y: 0, scaleX: 1, scaleY: 1 }, 0);
+            tl.to(sp, { x: (info4[i].cx - wc4) * (st4 - 1), scaleX: st4, scaleY: 0.88, duration: 0.42, ease: "power2.inOut" }, 5.52);
+          });
+          var ph = L.b4.phone, px = W / 2 - ph.w / 2, py = L.b4.cy - ph.h / 2;
+          drawStroke($("#b4-phone"), wobblyRect(px, py, ph.w, ph.h, 38, 21), C.ink, 8, 5.5, 0.45);                  // the phone draws itself first
+          drawStroke($("#b4-speaker"), scribbleLine(W / 2 - 34, W / 2 + 34, py + 34, 5).split(" C")[0] + " L" + (W / 2 + 34) + " " + (py + 34), C.ink, 7, 5.92, 0.08, false);
+          // the target: two narrow lines centred on the screen, letters compressed horizontally
+          var lines4 = [word4.slice(0, 6), word4.slice(6)], innerW = ph.w - 56;
+          var k4 = Math.min(innerW / (textW(lines4[0], s4, "Anton") * 0.8), (ph.h - 150) / (2.1 * s4)), kx4 = k4 * 0.8, lh4 = s4 * k4 * 1.02;
+          var scy = py + 40 + (ph.h - 40) / 2, maxD = 0, targets = [];
+          letters4.forEach(function (sp, i) {
+            var li = i < 6 ? 0 : 1, lineTxt = lines4[li], j = li ? i - 6 : i;
+            var lineW = textW(lineTxt, s4, "Anton") * kx4, before = textW(lineTxt.slice(0, j), s4, "Anton") * kx4;
+            var tx = W / 2 - lineW / 2 + before + (info4[i].w * kx4) / 2, ty = scy + (li ? 0.5 : -0.5) * lh4;
+            var from = info4[i].cx + (info4[i].cx - wc4) * (st4 - 1);
+            targets.push({ x: tx - info4[i].cx, y: ty - ly4, d: Math.hypot(tx - from, ty - ly4) });
+            maxD = Math.max(maxD, targets[i].d);
+          });
+          letters4.forEach(function (sp, i) {
+            var tg = targets[i], t = 5.98 + i * 0.04, smear = 1 + 0.55 * (tg.d / maxD);   // the farthest letters smear most
+            tl.to(sp, { x: tg.x, y: tg.y, scaleX: kx4 * smear, scaleY: k4 * 0.92, duration: 0.22, ease: "power3.in" }, t);   // fly in, accelerating
+            tl.to(sp, { scaleX: kx4 * 1.18, scaleY: k4 * 0.78, duration: 0.05, ease: "power2.out" }, t + 0.22);              // squash as it lands
+            tl.to(sp, { scaleX: kx4, scaleY: k4, duration: 0.28, ease: "elastic.out(1, 0.5)" }, t + 0.27);                    // settle
+            cue("pop", t + 0.22, { gain: 0.32 });
+          });
+          var n4 = buildNote($("#b4-note"), { size: L.b4.note.size, color: C.a1, align: "center", x: L.b4.note.cx, y: L.b4.note.y });
+          writeNote(n4, 6.32, 0.62, "a1");
+          tl.to(["#b4-word", "#b4-marks", "#b4-note"], { opacity: 0, scale: 0.94, transformOrigin: "50% 50%", duration: 0.16, ease: "power3.in" }, 7.02);
+          tl.set(["#b4-marks", "#b4-note"], { opacity: 1, scale: 1 }, 0);
+
+          /* 5 · three project cards pop in; the ball hops across their tops */
+          var cards = L.b5.cards, cw = L.b5.cw, chh = L.b5.ch;
+          var labels = [["restaurant site"], ["gym landing page"], ["coaching", "institute site"]];
+          var hopT = [7.98, 8.3, 8.6];
+          cards.forEach(function (p, i) {
+            var c = $("#b5-c" + (i + 1)), tc = 7.26 + i * 0.1;
+            c.style.left = p[0] + "px"; c.style.top = p[1] + "px"; c.style.width = cw + "px"; c.style.height = chh + "px";
+            tl.set(c, { opacity: 0 }, 0);
+            tl.fromTo(c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, tc);
+            cue("pop", tc + 0.08, { gain: 0.75 });
+            drawStroke($("#b5-o" + (i + 1)), wobblyRect(p[0], p[1], cw, chh, 14, 40 + i), C.ink, 6, tc + 0.02, 0.3, false);
+            var lab = labels[i], ls = L.b5.label;
+            var nl = buildNote($("#b5-l" + (i + 1)), { size: ls, lines: lab, color: C.a1, align: "center", x: p[0] + cw / 2, y: p[1] + chh / 2 + ls * 0.32 - (lab.length - 1) * ls * 0.59 });
+            writeNote(nl, tc + 0.2, 0.5 + (lab.join("").length > 16 ? 0.18 : 0), "a1");
+          });
+          var hx0 = cards[0][0] + cw * 0.5, hy0 = cards[0][1] - R;
+          arc(7.62, -60, hy0 - 260, hopT[0], hx0, hy0); contact(hopT[0], hx0, hy0);
+          var pv = { t: hopT[0], x: hx0, y: hy0 };
+          for (var hi = 1; hi < 3; hi++) {
+            var hx = cards[hi][0] + cw * 0.5, hy = cards[hi][1] - R;
+            arc(pv.t, pv.x, pv.y, hopT[hi], hx, hy); contact(hopT[hi], hx, hy);
+            cue("pop", hopT[hi], { gain: 0.5 });
+            pv = { t: hopT[hi], x: hx, y: hy };
+          }
+          cue("pop", hopT[0], { gain: 0.5 });
+          arc(pv.t, pv.x, pv.y, 9.0, W + 70, pv.y + 120);
+          tl.to(["#b5-c1", "#b5-c2", "#b5-c3"], { opacity: 0, duration: 0.01 }, 9.0);
+
+          /* 6 · dark: CLEAN CODE. / GIT. / SHOWS UP ON GOOGLE — the ball rolls in as the final full stop */
+          var t6 = $("#b6-title"), lines6 = L.b6.lines, s6 = fitSize(lines6.map(function (l, i) { return i === lines6.length - 1 ? l + "  " : l; }), L.b6.maxW, L.b6.maxSize, "Anton");
+          setLines(t6, lines6, s6, "left");
+          t6.style.left = L.b6.x + "px"; t6.style.top = L.b6.y + "px";
+          var lineEls6 = Array.prototype.slice.call(t6.querySelectorAll(".line"));
+          var groups6 = lines6.length === 3 ? [[0], [1], [2]] : [[0], [1], [2, 3]];
+          [9.02, 9.24, 9.46].forEach(function (t, gi2) {
+            groups6[gi2].forEach(function (li, j) {
+              var le = lineEls6[li];
+              tl.set(le, { opacity: 0 }, 0);
+              tl.fromTo(le, { opacity: 0, scaleX: 1.35, filter: "blur(10px)", transformOrigin: "0% 100%" }, { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", immediateRender: false }, t + j * 0.08);
+            });
+            cue("pop", t, { gain: 0.8 });
+          });
+          var lastLine6 = lines6[lines6.length - 1];
+          var bl6 = L.b6.y + (lines6.length - 1) * s6 * LH + baselineIn(s6, "Anton", 400, LH);
+          var dot6 = L.b6.x + textW(lastLine6, s6, "Anton") + s6 * 0.05 + R, y6 = bl6 - R;
+          var rollT0 = 9.95, rollT1 = 10.55;
+          seg({ kind: "roll", t0: rollT0, t1: rollT1, x0: W + 50, x1: dot6, y: y6,
+            f: function (p) { var c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },          // back.out: a little overshoot, then back
+            df: function (p) { var c1 = 1.25, c3 = c1 + 1; return 3 * c3 * Math.pow(p - 1, 2) + 2 * c1 * (p - 1); } });
+          rest(rollT1, 10.8, dot6, y6);
+          cue("roll", rollT0, { dur: rollT1 - rollT0 }); cue("tap", rollT1 - 0.18, { speed: 900 });
+          var nb6 = L.b6.note;
+          var n6 = buildNote($("#b6-note"), { size: nb6.size, lines: nb6.lines, color: C.a2, align: "left", x: nb6.x, y: nb6.y });
+          writeNote(n6, 9.5, 1.08, "a2");
+
+          /* 7 · AVAILABLE FOR INTERNSHIPS & JUNIOR ROLES. — a red marker circle goes round AVAILABLE */
+          var t7 = $("#b7-title"), lines7 = L.b7.lines, s7 = fitSize(lines7, L.b7.maxW, L.b7.maxSize, "Anton");
+          setLines(t7, lines7, s7, "center");
+          var blockW7 = Math.max.apply(null, lines7.map(function (l) { return textW(l, s7, "Anton"); }));
+          var top7 = L.b7.cy - (lines7.length * s7 * LH) / 2;
+          t7.style.left = L.b7.cx - blockW7 / 2 + "px"; t7.style.top = top7 + "px"; t7.style.width = blockW7 + "px";
+          var words7 = [];
+          Array.prototype.slice.call(t7.querySelectorAll(".line")).forEach(function (le) {
+            var txt = le.textContent; le.innerHTML = txt.split(" ").map(function (w) { return '<span class="word">' + w + "</span>"; }).join(" ");
+            words7 = words7.concat(Array.prototype.slice.call(le.querySelectorAll(".word")));
+          });
+          hideAtStart(words7);
+          words7.forEach(function (w, i) {
+            var t = 10.82 + i * 0.09;
+            tl.fromTo(w, { y: -180, scaleY: 1.4, scaleX: 0.85, opacity: 0 }, { y: 0, scaleY: 1.35, scaleX: 0.86, opacity: 1, duration: 0.14, ease: "power3.in", immediateRender: false }, t);
+            tl.to(w, { scaleY: 0.8, scaleX: 1.1, duration: 0.05 }, t + 0.14);
+            tl.to(w, { scaleY: 1, scaleX: 1, duration: 0.26, ease: "elastic.out(1, 0.5)" }, t + 0.19);
+            cue("pop", t + 0.14, { gain: 0.6 });
+          });
+          cue("drums", 10.82 + 0.14, { on: true });
+          var aw = textW(lines7[0], s7, "Anton"), acx = L.b7.cx, acy = top7 + s7 * LH * 0.5;
+          drawStroke($("#b7-circle"), wobblyEllipse(acx, acy, aw * 0.56 + 18, s7 * 0.56, 7), C.a2, 9, 11.45, 0.5);
+
+          /* 8 · everything clears in one move; "Simran" types; the ball lands as the full stop */
+          tl.to(["#b7-title", "#b7-marks"], { y: H * 0.75, duration: 0.3, ease: "power3.in" }, 12.6);
+          tl.set(["#b7-title", "#b7-marks"], { y: 0 }, 0);
+          cue("whoosh", 12.6, { soft: true });
+          var lg = $("#logo"), ls8 = L.b8.size, word = "Simran";
+          lg.style.fontSize = ls8 + "px";
+          var wl = textW(word, ls8, "Roboto", 700) * 0.98, groupW = wl + R * 2 + ls8 * 0.03;
+          var lx = L.b8.cx - groupW / 2, ltop = L.b8.cy - ls8 / 2;
+          lg.style.left = lx + "px"; lg.style.top = ltop + "px";
+          var lt = $("#logo-text"), cursor = $("#logo-cursor");
+          var typeT = [12.92, 13.0, 13.08, 13.16, 13.24, 13.32];
+          tl.set(lt, { textContent: "" }, 0);
+          tl.set(cursor, { opacity: 0 }, 0);
+          tl.set(cursor, { opacity: 1 }, 12.86);
+          word.split("").forEach(function (ch, i) { tl.set(lt, { textContent: word.slice(0, i + 1) }, typeT[i]); cue("key", typeT[i], {}); });
+          tl.set(cursor, { opacity: 0 }, 13.42);                                 // the cursor steps aside for the ball
+          var lbase = ltop + baselineIn(ls8, "Roboto", 700), lDotX = lx + wl + ls8 * 0.03 + R, lDotY = lbase - R;
+          var tK = dropTo(13.18, lDotX, -60, lDotY); contact(tK, lDotX, lDotY);
+          arc(tK, lDotX, lDotY, tK + 0.26, lDotX, lDotY); contact(tK + 0.26, lDotX, lDotY);
+          var landT = tK + 0.26;
+          rest(landT, 15.01, lDotX, lDotY);
+          cue("sub", landT, {}); cue("drums", landT, { on: true, final: true });
+          // short screen-settle on the landing
+          tl.set("#stage", { y: 0 }, 0);
+          tl.to("#stage", { y: 7, duration: 0.05, ease: "power2.out" }, landT);
+          tl.to("#stage", { y: 0, duration: 0.32, ease: "elastic.out(1, 0.4)" }, landT + 0.05);
+          var nb8 = L.b8.note;
+          var n8 = buildNote($("#b8-note"), { size: nb8.size, color: C.a1, align: "center", x: L.b8.cx - nb8.size * 0.55, y: lbase + nb8.gap });
+          var wEnd = writeNote(n8, 13.36, 0.66, "a1");
+          var lastG = n8.glyphs[n8.glyphs.length - 1], ax0 = lastG.x + lastG.w + nb8.size * 0.25, ay = lastG.y - nb8.size * 0.28;
+          drawStroke($("#b8-arrow"), pathFrom([[ax0, ay + 3], [ax0 + nb8.size * 0.5, ay - 2], [ax0 + nb8.size * 1.0, ay + 1]]), C.a1, 6, wEnd + 0.01, 0.1);
+          drawStroke($("#b8-arrowhead"), pathFrom([[ax0 + nb8.size * 0.72, ay - nb8.size * 0.24], [ax0 + nb8.size * 1.02, ay + 1], [ax0 + nb8.size * 0.7, ay + nb8.size * 0.26]]), C.a1, 6, wEnd + 0.1, 0.08, false);
+
+          // the ball's driver: one linear proxy tween over the whole film, drawing the ball from t alone
+          renders.push(renderBall);
+          tl.to({}, { duration: 15 }, 0);
+          window.__layout = { format: FORMAT, sizes: { b2: s2, b3: s3, b4: s4, b6: s6, b7: s7, logo: ls8 } };
+        };
+
+        var fonts = ['400 100px "Anton"', '700 100px "Roboto"', '400 100px "JetBrains Mono"', '700 100px "Caveat"'];
+        Promise.all(fonts.map(function (f) { return document.fonts.load(f); })).then(function () {
+          build();
+          tl.seek(0);
+          window.__timelines["main"] = tl;           // registered last, after the async build
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# TODO: replace https://example.com/simran/ with the live URL (also in js/data.js profile.siteUrl, index.html <head> and sitemap.xml).
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/simran/sitemap.xml
